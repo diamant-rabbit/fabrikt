@@ -57,12 +57,12 @@ tasks.named("shadowJar") {
 }
 
 val gitVersion: groovy.lang.Closure<*> by extra
-version = gitVersion.call()
+version = providers.gradleProperty("fabriktVersion").orElse("0.0.0-local-SNAPSHOT").get()
 
 val generatedDir = layout.buildDirectory.dir("generated/version")
 
 tasks.register("generateVersionFile") {
-    val versionCode = gitVersion.call().toString()
+    val versionCode = project.version.toString()
     val outputDir = generatedDir.get().asFile
     inputs.property("gitVersion", versionCode)
     outputs.dir(outputDir)

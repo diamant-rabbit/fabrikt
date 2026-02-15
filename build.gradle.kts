@@ -20,7 +20,7 @@ val executableName = "fabrikt"
 
 group = "com.cjbooms"
 val gitVersion: groovy.lang.Closure<*> by extra
-version = gitVersion.call()
+version = providers.gradleProperty("fabriktVersion").orElse("0.0.0-local-SNAPSHOT").get()
 
 val projectUrl = "https://github.com/cjbooms/fabrikt"
 val projectScmUrl = "scm:https://cjbooms@github.com/cjbooms/fabrikt.git"
