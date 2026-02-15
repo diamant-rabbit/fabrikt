@@ -193,9 +193,12 @@ publishing {
 }
 
 signing {
-    val signingKey: String? by project
-    val signingPassword: String? by project
-    useInMemoryPgpKeys(signingKey, signingPassword)
+    val isPublishingToMavenLocal = gradle.startParameter.taskNames.any { it.contains("publishToMavenLocal") }
+    if (!isPublishingToMavenLocal) {
+        val signingKey: String? by project
+        val signingPassword: String? by project
+        useInMemoryPgpKeys(signingKey, signingPassword)
 
-    sign(publishing.publications["fabrikt"])
+        sign(publishing.publications["fabrikt"])
+    }
 }
